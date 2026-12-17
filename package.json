@@ -1,0 +1,36 @@
+{
+  "name": "dsh-agent-speculate",
+  "version": "0.1.0",
+  "description": "投机执行（Speculative Execution）：在还不确定结果会不会被采用时，先在后台把活干起来。结果有价值就交付、没价值就丢弃，未确认之前全程安静。补上 durable_task（必交付）/ run_in_background（必通知）/ taskboard（无『不值得做』这一档）三者共同的缺口——把「白干」变成一等公民。",
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "scripts",
+    "docs",
+    "README.md"
+  ],
+  "license": "MIT",
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.0.1",
+    "@deepseek-ai/schemastery": "^3.18.1-rc.1",
+    "@deepseek-ai/dsh-tools": ">=0.1.0-rc.6"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.9.3"
+  },
+  "scripts": {
+    "build": "node node_modules/typescript/bin/tsc -p tsconfig.json",
+    "typecheck": "node node_modules/typescript/bin/tsc -p tsconfig.json --noEmit",
+    "test": "node --test tests/speculation.test.mjs"
+  }
+}
